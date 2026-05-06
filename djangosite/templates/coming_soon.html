@@ -1,0 +1,739 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+    <title>OneMandi | Coming Soon — Earth & Modern</title>
+    <!-- Google Fonts: Serif + Sans -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,300;14..32,400;14..32,500;14..32,600;14..32,700&family=Playfair+Display:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <!-- Font Awesome 6 -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background: #FCF9F2;
+            color: #3E2A1F;
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 1.5rem 1rem;
+            position: relative;
+            overflow-x: hidden;
+        }
+
+        /* organic subtle pattern overlay */
+        body::before {
+            content: "";
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-image: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200" opacity="0.06"><path fill="none" stroke="%236B4C3B" stroke-width="0.6" d="M70 40 Q85 25 100 40 T130 40 M30 110 Q45 95 60 110 T90 110 M140 150 Q155 135 170 150 M120 80 Q130 70 140 80 M160 50 Q170 40 180 50" stroke-linecap="round"/><circle cx="45" cy="150" r="4" fill="%234A7C59" opacity="0.3"/><circle cx="170" cy="90" r="3" fill="%234A7C59" opacity="0.3"/></svg>');
+            background-repeat: repeat;
+            pointer-events: none;
+            z-index: 0;
+        }
+
+        /* main card - SCALED DOWN */
+        .main-container {
+            max-width: 1170px;
+            width: 100%;
+            background: #FFFFFF;
+            border-radius: 1.8rem;
+            box-shadow: 0 25px 42px -18px rgba(62, 42, 31, 0.2), 0 0 0 1px #E9DFD3 inset;
+            overflow: hidden;
+            transition: transform 0.3s ease, box-shadow 0.3s;
+            z-index: 2;
+        }
+
+        .main-container:hover {
+            box-shadow: 0 30px 48px -20px rgba(62, 42, 31, 0.3);
+        }
+
+        .split-layout {
+            display: flex;
+            flex-wrap: wrap;
+        }
+
+        /* LEFT SIDE: WHITE BACKGROUND */
+        .brand-section {
+            flex: 1.2;
+            background: #FFFFFF;
+            padding: 2.2rem 2rem;
+            color: #3E2A1F;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .brand-section::after {
+            content: "🌾";
+            font-size: 10rem;
+            opacity: 0.04;
+            position: absolute;
+            bottom: -30px;
+            right: -30px;
+            pointer-events: none;
+            font-family: monospace;
+            transform: rotate(10deg);
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            justify-content: flex-start;
+            margin-bottom: 1.5rem;
+            position: relative;
+            z-index: 2;
+        }
+
+        .logo-img {
+            height: 110px;
+            width: auto;
+            max-width: 280px;
+            filter: drop-shadow(0 4px 12px rgba(0,0,0,0.1));
+            transition: transform 0.25s ease;
+            object-fit: contain;
+        }
+
+        .logo-img:hover {
+            transform: scale(1.03);
+        }
+
+        .logo-text-fallback {
+            display: none;
+            font-family: 'Playfair Display', serif;
+            font-size: 2.2rem;
+            font-weight: 700;
+            color: #2C3A24;
+        }
+
+        .coming-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            background: #F0EDE8;
+            border-radius: 60px;
+            padding: 0.45rem 1.2rem;
+            margin-bottom: 1.5rem;
+            border: 1px solid #DCD3C8;
+        }
+
+        .coming-badge i {
+            font-size: 0.9rem;
+            color: #5F8B4C;
+        }
+
+        .coming-badge span {
+            font-weight: 600;
+            font-size: 0.75rem;
+            letter-spacing: 0.04em;
+            text-transform: uppercase;
+            color: #4A3A2C;
+        }
+
+        .headline {
+            font-family: 'Playfair Display', serif;
+            font-size: 2.6rem;
+            font-weight: 700;
+            line-height: 1.2;
+            margin: 0.8rem 0 0.8rem 0;
+            color: #2C3A24;
+        }
+
+        .desc {
+            font-size: 0.9rem;
+            color: #5C4B3A;
+            margin-bottom: 2rem;
+            max-width: 90%;
+            line-height: 1.45;
+            border-left: 3px solid #8BAA6B;
+            padding-left: 0.9rem;
+        }
+
+        .timer-wrapper {
+            margin: 1.5rem 0 1rem 0;
+        }
+
+        .timer {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.85rem;
+            margin-top: 0.6rem;
+        }
+
+        .timer-card {
+            background: #F8F6F2;
+            border-radius: 1.1rem;
+            padding: 0.8rem 1rem;
+            min-width: 80px;
+            text-align: center;
+            transition: all 0.25s ease;
+            box-shadow: 0 4px 10px rgba(0, 0, 0, 0.04);
+            border: 1px solid #E6DDD2;
+        }
+
+        .timer-card:hover {
+            transform: translateY(-4px);
+            border-color: #8BAA6B;
+        }
+
+        .timer-number {
+            font-size: 2.5rem;
+            font-weight: 800;
+            font-family: 'Inter', monospace;
+            color: #2C3A24;
+            line-height: 1;
+        }
+
+        .timer-label {
+            font-size: 0.7rem;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            color: #8B6B4A;
+            margin-top: 6px;
+        }
+
+        .feature-list {
+            margin-top: 1.5rem;
+            display: flex;
+            flex-wrap: wrap;
+            gap: 1.2rem;
+            font-size: 0.8rem;
+            color: #5C4B3A;
+        }
+
+        .feature-list i {
+            color: #5F8B4C;
+            margin-right: 6px;
+            font-size: 0.9rem;
+        }
+
+        /* RIGHT SIDE: BROWN BACKGROUND */
+        .form-section {
+            flex: 1;
+            padding: 2.2rem 2rem;
+            background: linear-gradient(125deg, #3A2C24 0%, #2C3A24 100%);
+            color: #FEF9EF;
+            position: relative;
+        }
+
+        .form-section::after {
+            content: "🍃";
+            font-size: 8rem;
+            opacity: 0.05;
+            position: absolute;
+            bottom: -20px;
+            left: -20px;
+            pointer-events: none;
+            transform: rotate(-15deg);
+        }
+
+        .form-section h2 {
+            font-family: 'Playfair Display', serif;
+            font-size: 1.8rem;
+            font-weight: 600;
+            margin-bottom: 0.4rem;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            color: #FEF2E0;
+        }
+
+        .form-section h2 i {
+            color: #C4D4B0;
+            font-size: 1.6rem;
+        }
+
+        .form-sub {
+            color: #D9CBB8;
+            margin-bottom: 1.6rem;
+            font-size: 0.8rem;
+            border-bottom: 1px solid #9C8368;
+            display: inline-block;
+            padding-bottom: 5px;
+        }
+
+        .input-group {
+            margin-bottom: 1rem;
+            position: relative;
+        }
+
+        .input-group i {
+            position: absolute;
+            left: 14px;
+            top: 50%;
+            transform: translateY(-50%);
+            color: #CBB99F;
+            font-size: 0.9rem;
+            transition: color 0.2s;
+            pointer-events: none;
+        }
+
+        .input-group.textarea-icon i {
+            top: 1rem;
+            transform: none;
+        }
+
+        /* row for city and state side by side */
+        .row-two {
+            display: flex;
+            gap: 1rem;
+            margin-bottom: 1rem;
+        }
+        
+        .row-two .input-group {
+            flex: 1;
+            margin-bottom: 0;
+        }
+
+        input, textarea {
+            width: 100%;
+            background: rgba(255, 248, 240, 0.12);
+            border: 1px solid #A68D72;
+            border-radius: 1.1rem;
+            padding: 0.75rem 1rem 0.75rem 2.5rem;
+            font-family: 'Inter', sans-serif;
+            font-size: 0.88rem;
+            color: #FEF5E6;
+            transition: all 0.2s ease;
+            outline: none;
+        }
+
+        textarea {
+            padding: 0.75rem 1rem 0.75rem 2.5rem;
+            resize: vertical;
+            min-height: 85px;
+        }
+
+        input:focus, textarea:focus {
+            border-color: #C4D4B0;
+            box-shadow: 0 0 0 3px rgba(164, 194, 128, 0.25);
+            background: rgba(255, 248, 240, 0.2);
+        }
+
+        input::placeholder, textarea::placeholder {
+            color: #C6B094;
+            font-weight: 400;
+        }
+
+        /* required field indicator */
+        .required-star {
+            color: #FFB347;
+            font-size: 0.7rem;
+            margin-left: 4px;
+            position: absolute;
+            right: 12px;
+            top: 50%;
+            transform: translateY(-50%);
+        }
+
+        .textarea-icon .required-star {
+            top: 1rem;
+            transform: none;
+        }
+
+        .btn-submit {
+            background: linear-gradient(115deg, #5F8B4C, #7C5D42);
+            border: none;
+            width: 100%;
+            padding: 0.85rem;
+            font-weight: 600;
+            font-size: 0.9rem;
+            border-radius: 1.8rem;
+            color: white;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+            cursor: pointer;
+            transition: all 0.25s;
+            margin-top: 0.5rem;
+            font-family: 'Inter', sans-serif;
+            letter-spacing: 0.3px;
+            box-shadow: 0 6px 14px rgba(0,0,0,0.2);
+        }
+
+        .btn-submit i {
+            font-size: 0.9rem;
+            transition: transform 0.2s;
+        }
+
+        .btn-submit:hover {
+            background: linear-gradient(115deg, #4A7536, #6B4F37);
+            transform: scale(1.01);
+            box-shadow: 0 8px 18px -6px rgba(0,0,0,0.35);
+        }
+
+        .btn-submit:hover i {
+            transform: translateX(4px);
+        }
+
+        .form-status {
+            margin-top: 1.2rem;
+            font-size: 0.85rem;
+            text-align: center;
+            background: rgba(80, 110, 70, 0.5);
+            padding: 0.7rem;
+            border-radius: 1.8rem;
+            color: #E9F5DA;
+            font-weight: 500;
+            display: none;
+            border-left: 4px solid #C4D4B0;
+            backdrop-filter: blur(4px);
+        }
+
+        .form-status.error {
+            background: rgba(180, 70, 40, 0.45);
+            color: #FFE6D5;
+            border-left-color: #F0AA7A;
+        }
+
+        .form-status.success {
+            background: rgba(80, 110, 70, 0.6);
+            color: #E9F5DA;
+            border-left-color: #C4D4B0;
+        }
+
+        .privacy-note {
+            margin-top: 1.5rem;
+            font-size: 0.65rem;
+            text-align: center;
+            color: #C9B59B;
+        }
+
+        @media (max-width: 900px) {
+            .split-layout {
+                flex-direction: column;
+            }
+            .brand-section {
+                padding: 1.8rem 1.5rem;
+            }
+            .form-section {
+                padding: 1.8rem 1.5rem;
+            }
+            .headline {
+                font-size: 2.2rem;
+            }
+            .timer-card {
+                min-width: 70px;
+                padding: 0.7rem 0.8rem;
+            }
+            .timer-number {
+                font-size: 2.1rem;
+            }
+            .logo-img {
+                height: 85px;
+            }
+            .row-two {
+                flex-direction: column;
+                gap: 1rem;
+            }
+            .required-star {
+                right: 12px;
+            }
+        }
+
+        @media (max-width: 550px) {
+            .timer {
+                gap: 0.6rem;
+            }
+            .timer-card {
+                min-width: 62px;
+                padding: 0.6rem 0.4rem;
+            }
+            .timer-number {
+                font-size: 1.6rem;
+            }
+            .headline {
+                font-size: 1.8rem;
+            }
+            .logo-img {
+                height: 70px;
+            }
+            .feature-list {
+                gap: 0.9rem;
+                font-size: 0.7rem;
+            }
+            .brand-section, .form-section {
+                padding: 1.5rem 1.2rem;
+            }
+        }
+
+        ::-webkit-scrollbar {
+            width: 6px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #EBE0D3;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #A1825E;
+            border-radius: 10px;
+        }
+    </style>
+</head>
+<body>
+
+<div class="main-container">
+    <div class="split-layout">
+        <!-- LEFT SIDE: WHITE background -->
+        <div class="brand-section">
+            <div class="logo">
+                <img class="logo-img" src="/static/logo.png" alt="OneMandi Logo" onerror="this.style.display='none'; this.nextElementSibling.style.display='block'">
+                <div class="logo-text-fallback">
+                    One<span style="color:#5F8B4C;">Mandi</span>
+                </div>
+            </div>
+            <div class="coming-badge">
+                <i class="fas fa-seedling"></i>
+                <span>Launch countdown • sowing innovation</span>
+            </div>
+            <div class="headline">
+                Fresh approach,<br>smart mandi ecosystem.
+            </div>
+            <div class="desc">
+                OneMandi connects farmers, traders & markets. Transparent pricing, sustainable logistics, and real-time insights — reimagining agriculture trade.
+            </div>
+            <div class="timer-wrapper">
+                <div style="display: flex; align-items: center; gap: 6px; margin-bottom: 10px;">
+                    <i class="fas fa-hourglass-half" style="color: #5F8B4C; font-size: 0.9rem;"></i>
+                    <span style="font-weight: 500; letter-spacing: 0.3px; color:#4A3A2C; font-size:0.85rem;">Launch in 60 days</span>
+                </div>
+                <div class="timer">
+                    <div class="timer-card">
+                        <div class="timer-number" id="days">00</div>
+                        <div class="timer-label">Days</div>
+                    </div>
+                    <div class="timer-card">
+                        <div class="timer-number" id="hours">00</div>
+                        <div class="timer-label">Hours</div>
+                    </div>
+                    <div class="timer-card">
+                        <div class="timer-number" id="minutes">00</div>
+                        <div class="timer-label">Minutes</div>
+                    </div>
+                    <div class="timer-card">
+                        <div class="timer-number" id="seconds">00</div>
+                        <div class="timer-label">Seconds</div>
+                    </div>
+                </div>
+            </div>
+            <div class="feature-list">
+                <span><i class="fas fa-tractor"></i> Smart Mandi</span>
+                <span><i class="fas fa-chart-line"></i> Price Forecast</span>
+                <span><i class="fas fa-hand-holding-heart"></i> Fair Trade</span>
+            </div>
+        </div>
+
+        <!-- RIGHT SIDE: Form with AJAX submission to Formspree (no redirect) -->
+        <div class="form-section">
+            <h2><i class="fas fa-leaf"></i> Grow with us</h2>
+            <div class="form-sub">Register early interest — be the first to know ✨</div>
+            
+            <form id="interestForm" method="POST">
+                <div class="input-group">
+                    <i class="fas fa-user"></i>
+                    <input type="text" name="name" id="name" placeholder="Full name" required>
+                    <span class="required-star">*</span>
+                </div>
+                <div class="input-group">
+                    <i class="fas fa-envelope"></i>
+                    <input type="email" name="email" id="email" placeholder="Email address" required>
+                    <span class="required-star">*</span>
+                </div>
+                <div class="input-group">
+                    <i class="fas fa-phone-alt"></i>
+                    <input type="text" name="phone" id="phone" placeholder="Phone number" required>
+                    <span class="required-star">*</span>
+                </div>
+                
+                <!-- City and State side by side - both required -->
+                <div class="row-two">
+                    <div class="input-group">
+                        <i class="fas fa-city"></i>
+                        <input type="text" name="city" id="city" placeholder="City" required>
+                        <span class="required-star">*</span>
+                    </div>
+                    <div class="input-group">
+                        <i class="fas fa-map-marker-alt"></i>
+                        <input type="text" name="state" id="state" placeholder="State" required>
+                        <span class="required-star">*</span>
+                    </div>
+                </div>
+                
+                <div class="input-group textarea-icon">
+                    <i class="fas fa-comment-dots"></i>
+                    <textarea name="message" id="message" placeholder="Message / crops or suggestions (optional)"></textarea>
+                </div>
+                
+                <button type="submit" class="btn-submit">
+                    <span>Secure early access</span>
+                    <i class="fas fa-arrow-right"></i>
+                </button>
+                <div id="formFeedback" class="form-status"></div>
+            </form>
+            <div class="privacy-note">
+                <i class="fas fa-shield-alt"></i> No spam, only launch updates & insights
+            </div>
+        </div>
+    </div>
+</div>
+
+<script>
+    (function() {
+        // 60 DAYS TIMER: from now + 60 days, midnight local
+        const targetDate = new Date();
+        targetDate.setDate(targetDate.getDate() + 60);
+        targetDate.setHours(0, 0, 0, 0);
+        const targetTime = targetDate.getTime();
+
+        function updateTimerDisplay() {
+            const now = new Date().getTime();
+            let distance = targetTime - now;
+            if (distance < 0) distance = 0;
+
+            const days = Math.floor(distance / (1000 * 60 * 60 * 24));
+            const hours = Math.floor((distance % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
+            const minutes = Math.floor((distance % (1000 * 60 * 60)) / (1000 * 60));
+            const seconds = Math.floor((distance % (1000 * 60)) / 1000);
+
+            document.getElementById("days").innerText = days < 10 ? "0" + days : days;
+            document.getElementById("hours").innerText = hours < 10 ? "0" + hours : hours;
+            document.getElementById("minutes").innerText = minutes < 10 ? "0" + minutes : minutes;
+            document.getElementById("seconds").innerText = seconds < 10 ? "0" + seconds : seconds;
+        }
+
+        updateTimerDisplay();
+        setInterval(updateTimerDisplay, 1000);
+
+        // Form handling with AJAX (no redirect)
+        const form = document.getElementById('interestForm');
+        const feedbackDiv = document.getElementById('formFeedback');
+        const FORMSPREE_URL = 'https://formspree.io/f/mojypzbz';
+
+        function showMessage(msg, type = 'success') {
+            feedbackDiv.style.display = 'block';
+            feedbackDiv.innerHTML = msg;
+            feedbackDiv.className = 'form-status ' + type;
+            
+            // Auto hide after 5 seconds
+            setTimeout(() => {
+                if (feedbackDiv.style.display === 'block') {
+                    feedbackDiv.style.display = 'none';
+                }
+            }, 5000);
+        }
+
+        function validateForm() {
+            const name = document.getElementById('name').value.trim();
+            const email = document.getElementById('email').value.trim();
+            const phone = document.getElementById('phone').value.trim();
+            const city = document.getElementById('city').value.trim();
+            const state = document.getElementById('state').value.trim();
+            
+            if (!name) {
+                showMessage("🌱 Please enter your full name.", 'error');
+                return false;
+            }
+            
+            const emailPattern = /^[^\s@]+@([^\s@.,]+\.)+[^\s@.,]{2,}$/;
+            if (!email || !emailPattern.test(email)) {
+                showMessage("📧 Please provide a valid email address.", 'error');
+                return false;
+            }
+            
+            if (!phone) {
+                showMessage("📞 Phone number is required so we can reach you.", 'error');
+                return false;
+            }
+            
+            // Basic phone validation (minimum 10 digits)
+            const phoneDigits = phone.replace(/\D/g, '');
+            if (phoneDigits.length < 10) {
+                showMessage("📞 Please enter a valid phone number (min 10 digits).", 'error');
+                return false;
+            }
+            
+            if (!city) {
+                showMessage("🏙️ Please enter your city.", 'error');
+                return false;
+            }
+            
+            if (!state) {
+                showMessage("🗺️ Please enter your state.", 'error');
+                return false;
+            }
+            
+            return true;
+        }
+
+        form.addEventListener('submit', async function(e) {
+            e.preventDefault();
+            
+            // Validate all fields
+            if (!validateForm()) {
+                return;
+            }
+            
+            // Get form data
+            const formData = new FormData(form);
+            
+            // Show loading state
+            const btn = form.querySelector('.btn-submit');
+            const originalContent = btn.innerHTML;
+            btn.innerHTML = '<i class="fas fa-spinner fa-pulse"></i> Submitting...';
+            btn.disabled = true;
+            
+            try {
+                // Send data to Formspree via AJAX (fetch)
+                const response = await fetch(FORMSPREE_URL, {
+                    method: 'POST',
+                    body: formData,
+                    headers: {
+                        'Accept': 'application/json'
+                    }
+                });
+                
+                if (response.ok) {
+                    // Success - show thank you message without redirect
+                    showMessage("✨ Thank you for submitting! We will reach out to you soon. 🌱", 'success');
+                    form.reset(); // Clear the form
+                } else {
+                    const errorData = await response.json();
+                    console.error('Formspree error:', errorData);
+                    showMessage("⚠️ Something went wrong. Please try again later.", 'error');
+                }
+            } catch (error) {
+                console.error('Network error:', error);
+                showMessage("⚠️ Network error. Please check your connection and try again.", 'error');
+            } finally {
+                // Restore button state
+                btn.innerHTML = originalContent;
+                btn.disabled = false;
+            }
+        });
+        
+        // subtle micro-interaction for container
+        const container = document.querySelector('.main-container');
+        if (container) {
+            container.addEventListener('mousemove', (e) => {
+                const x = (e.clientX / window.innerWidth) * 5;
+                const y = (e.clientY / window.innerHeight) * 5;
+                container.style.transform = `perspective(1200px) rotateX(${y * 0.018}deg) rotateY(${x * 0.018}deg)`;
+            });
+            container.addEventListener('mouseleave', () => {
+                container.style.transform = 'perspective(1200px) rotateX(0deg) rotateY(0deg)';
+            });
+        }
+    })();
+</script>
+</body>
+</html>
